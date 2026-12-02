@@ -15,16 +15,14 @@ def main():
     distance = 0
     optim = PATRON[0] + PATRON[:0:-1]
     last_letter = INITIAL_WAYPOINT
-    first = True
-    for letter in optim:
-        letter_count = input.count(letter)
+    distance += input.count(optim[0]) * 6
+    for letter in optim[1:]:
+        letter_count = input.count(letter) - 1
         if letter_count > 0:
-            if not first:
-                letter_count -= 1
             distance += distance_between(last_letter, letter)
             distance += letter_count * len(PATRON)
             last_letter = letter
-            first = False
+
     print(distance)
 
 
